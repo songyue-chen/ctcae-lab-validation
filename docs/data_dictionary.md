@@ -47,7 +47,7 @@ Feed the as-received columns (VAL, UNIT, LLN, ULN, DATE, REF_DATE, BASELINE_FLAG
 | BASE_LLN_CONV | number |  | Baseline record's LLN in UNIT_CONV |
 | BASE_ULN_CONV | number |  | Baseline record's ULN in UNIT_CONV |
 | STATUS | string | one of NOT DONE | NOT DONE marker (CDISC LBSTAT); blank otherwise |
-| GRADABLE | string | required; one of Y, N | Y = a grade is expected in at least one direction and version; N = no grade is expected at all (missing result or needed limit, unknown or blank unit on an absolute-threshold test, no criterion for the test and specimen, NOT DONE) |
+| GRADABLE | string | required; one of Y, N | Y = a grade is expected in at least one direction and version; N = no grade is expected at all (missing result, needed limit or required baseline, unknown or blank unit on an absolute-threshold test, no criterion for the test and specimen, NOT DONE) |
 | EXP_GRADE_LOW_V5 | integer | 0-4 | Expected CTCAE v5 grade on the LOW scale under the DEFAULT profile; 0 = normal; blank = not gradable or no LOW term |
 | EXP_GRADE_HIGH_V5 | integer | 0-4 | Expected CTCAE v5 grade on the HIGH scale under the DEFAULT profile; blank = not gradable or no HIGH term |
 | EXP_TERM_LOW_V5 | string |  | Expected CTCAE v5 term of the LOW scale whenever the scale applies to the test (also at grade 0 and for a missing result); blank when no term applies or the record is NOT DONE |

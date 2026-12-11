@@ -120,7 +120,7 @@ Long table: RECORD_ID, VERSION, PROFILE, DIRECTION, GRADE, TERM, BASE_GRADE. `DE
 | HYPERGLY_NUMERIC_V5 | v5 hyperglycemia graded with the v4.03 numeric thresholds (8.9 / 13.9 / 27.8 mmol/L) |
 | PRESENT_NOT_LAB | v6 lymphopenia and neutrophilia ("Present") not derivable from labs → no grade |
 | UNGRADABLE_ZERO | missing limit or unknown unit → grade 0 instead of missing |
-| BASELINE_STRICT | ">baseline" clauses fail (not waived) when no baseline exists |
+| BASELINE_STRICT | ">baseline" clauses fail (grade 0 instead of no grade) when no baseline exists |
 
 `conventions.csv` documents each code, the default choice, the CTCAE wording behind it and which profile holds the alternative. An adopter either picks a profile or excludes `CONVENTION_DEP = Y`.
 

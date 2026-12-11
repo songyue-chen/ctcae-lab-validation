@@ -8,14 +8,14 @@ direction; it is *coverable* when at least one of its clauses is applied under a
 ## Records
 
 - Records: 1057; subjects: 118; tests: 44
-- Gradable records (a grade expected in at least one version and direction): 1036
+- Gradable records (a grade expected in at least one version and direction): 1035
 - Records flagged CONVENTION_DEP = Y: 475
-- Records whose v5 and v6 expectations differ (VERSION_DELTA = Y): 307
+- Records whose v5 and v6 expectations differ (VERSION_DELTA = Y): 313
 
 | Module | Records | Subjects | Gradable |
 |---|---|---|---|
 | CORE | 607 | 55 | 605 |
-| BASELINE | 327 | 23 | 326 |
+| BASELINE | 327 | 23 | 325 |
 | MISSING | 17 | 5 | 14 |
 | NOTDONE | 4 | 1 | 2 |
 | UNITS | 90 | 29 | 87 |
@@ -89,10 +89,10 @@ Coverable rules not exercised: none.
 | BASELINE_STRICT | 6 | 11 |
 | BESTCASE_ENZYMES | 5 | 11 |
 | BESTCASE_ENZYMES | 6 | 8 |
-| HYPERGLY_NUMERIC_V5 | 5 | 33 |
+| HYPERGLY_NUMERIC_V5 | 5 | 36 |
 | PRESENT_NOT_LAB | 6 | 49 |
-| UNGRADABLE_ZERO | 5 | 17 |
-| UNGRADABLE_ZERO | 6 | 17 |
+| UNGRADABLE_ZERO | 5 | 28 |
+| UNGRADABLE_ZERO | 6 | 28 |
 
 ## Subjects
 

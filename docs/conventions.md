@@ -11,10 +11,10 @@ validate against the undisputed criteria alone by excluding them.
 | Profile | Flips | Record x version pairs changed |
 |---|---|---|
 | BESTCASE_ENZYMES | ENZYME_SYMPTOM_WORST | v5: 11, v6: 8 |
-| HYPERGLY_NUMERIC_V5 | HYPERGLY_V5_LABONLY | v5: 33 |
+| HYPERGLY_NUMERIC_V5 | HYPERGLY_V5_LABONLY | v5: 36 |
 | PRESENT_NOT_LAB | PRESENT_AS_LIMIT | v6: 49 |
-| UNGRADABLE_ZERO | MISSING_LIMIT, UNIT_GUARD | v5: 17, v6: 17 |
-| BASELINE_STRICT | ABOVE_BASELINE_WAIVED | v5: 11, v6: 11 |
+| UNGRADABLE_ZERO | MISSING_LIMIT, UNIT_GUARD | v5: 28, v6: 28 |
+| BASELINE_STRICT | ABOVE_BASELINE_NO_BASELINE | v5: 11, v6: 11 |
 
 ## Conventions
 
@@ -98,12 +98,13 @@ validate against the undisputed criteria alone by excluding them.
 - Default choice: Every glucose result is graded as if fasting; the dataset carries no fasting flag.
 - Alternative choice: Grades 1-2 only for results flagged fasting
 
-#### ABOVE_BASELINE_WAIVED: ">baseline" clause when the subject has no baseline
+#### ABOVE_BASELINE_NO_BASELINE: ">baseline" clause when the subject has no baseline
 
 - Versions: 5 6; tests: EOS ALP GLUC; CONVENTION_DEP = Y; alternative profile: BASELINE_STRICT
 - CTCAE wording: ">ULN and >Baseline" (eosinophilia), ">Baseline and ULN" (v6 alkaline phosphatase), "Abnormal glucose above baseline" (v5 hyperglycemia)
-- Default choice: Without a baseline the ">baseline" requirement is waived and the >ULN clause alone grades.
-- Alternative choice: The clause fails without a baseline: grade 0
+- Default choice: Without a baseline the ">baseline" requirement cannot be evaluated: a result above ULN has no grade (missing, not gradable), and a result at or below ULN is grade 0 because the >ULN half of the clause already fails.
+- Alternative choice: The clause fails without a baseline: grade 0 (profile BASELINE_STRICT). Another reading, the default until release 1.1.0, waives the ">baseline" requirement and grades on ULN alone; it has no profile.
+- Note: The code was ABOVE_BASELINE_WAIVED until release 1.1.0.
 
 #### PRESENT_AS_LIMIT: "Present" read as outside the normal range
 
@@ -176,10 +177,10 @@ validate against the undisputed criteria alone by excluding them.
 - Default choice: When the baseline record carries no normal range, its abnormality is judged against the normal range of the record being graded.
 - Alternative choice: Treat the baseline arm as unevaluable (grade missing)
 
-#### MISSING_LIMIT: Normal-range limit missing
+#### MISSING_LIMIT: Normal-range limit or required baseline missing
 
 - Versions: 5 6; tests: ALL; CONVENTION_DEP = Y; alternative profile: UNGRADABLE_ZERO
-- Default choice: Clauses are evaluated from grade 4 downwards and the highest satisfied clause gives the grade. A clause that needs a missing limit is unevaluable; a clause compared with the baseline is not applied when the subject has no baseline (see ABOVE_BASELINE_WAIVED and CREAT_BASELINE_ARM). If no clause is satisfied and at least one clause was unevaluable, the grade is missing (not gradable); absolute thresholds still grade when they are satisfied. The expected term is populated.
+- Default choice: Clauses are evaluated from grade 4 downwards and the highest satisfied clause gives the grade. A clause that needs a missing limit is unevaluable, and so is a clause that requires a result above a baseline the subject does not have (ABOVE_BASELINE_NO_BASELINE). A clause whose threshold is a multiple of the baseline or a percent change from it is not applied without a baseline (CREAT_BASELINE_ARM). If no clause is satisfied and at least one clause was unevaluable, the grade is missing (not gradable); absolute thresholds still grade when they are satisfied. The expected term is populated.
 - Alternative choice: Grade 0 instead of missing
 
 #### MISSING_RESULT: Result missing

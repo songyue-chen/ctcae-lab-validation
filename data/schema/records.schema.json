@@ -249,7 +249,7 @@
     {
       "name": "GRADABLE",
       "type": "string",
-      "description": "Y = a grade is expected in at least one direction and version; N = no grade is expected at all (missing result or needed limit, unknown or blank unit on an absolute-threshold test, no criterion for the test and specimen, NOT DONE)",
+      "description": "Y = a grade is expected in at least one direction and version; N = no grade is expected at all (missing result, needed limit or required baseline, unknown or blank unit on an absolute-threshold test, no criterion for the test and specimen, NOT DONE)",
       "constraints": {
         "required": true,
         "enum": [

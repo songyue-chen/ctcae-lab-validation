@@ -55,7 +55,8 @@ to look up. For the exact grade cells behind a record, take the codes in its RUL
 How to read the expected grades:
 
 - Grade 0 means the result meets no grade of that term.
-- A blank grade next to a term means no grade can be given, for example because the normal range is missing.
+- A blank grade next to a term means no grade can be given, for example because the normal range is missing, or
+  because CTCAE asks for a rise above baseline and the subject has none.
 - A blank grade with a blank term means CTCAE has no laboratory criterion for that test in that direction and
   version.
 - The expected grades run from 0 to 4. Grade 5 (death) is never derived from a laboratory result.
