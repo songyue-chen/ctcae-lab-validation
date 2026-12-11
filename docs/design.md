@@ -41,7 +41,7 @@ ctcae-lab-validation/
     units.csv                    conversion factors (LBTESTCD, FROM_UNIT, TO_UNIT, FACTOR)
     schema/*.schema.json         column types, allowed values of every table
   docs/
-    data_dictionary.md  conventions.md  coverage.md  (generated)   design.md (this file)   review-guide.md
+    data_dictionary.md  conventions.md  coverage.md  review-guide.md  (generated)   design.md (this file)
   reference/
     sas/  load_records.sas  compare_results.sas  selfcheck.sas  mapping_template.sas
     r/    load_records.R    compare_results.R    selfcheck.R    mapping_template.R
@@ -151,7 +151,7 @@ CC BY 4.0 for data, MIT for code. CTCAE is a US Government (NCI) work in the pub
 4. README, data dictionary, conventions and coverage docs, licenses, CI, contribution guide, issue template.
 5. End-to-end rehearsal as an outside adopter, fixes, tag 1.0.0.
 
-Roadmap after 1.0: v4.03 transcription (1.1), additional profiles on request, non-lab terms out of scope unless a maintainer volunteers.
+Roadmap after 1.0: v4.03 transcription, additional profiles on request, non-lab terms out of scope unless a maintainer volunteers.
 
 ## 11. Resolved and open points
 

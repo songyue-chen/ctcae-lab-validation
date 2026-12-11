@@ -1,90 +1,90 @@
+<!-- written by generator/build_docs.py: change the text and the review areas there, not in this file -->
 # Review guide
 
-This dataset gives the CTCAE grade a correct program should assign to each of 1,057 synthetic lab results, under
-CTCAE v5.0 and v6.0. Most expected grades follow directly from the CTCAE thresholds. Some do not: where the CTCAE
-wording leaves room, or needs information a lab result does not carry (symptoms, treatment, fasting), the dataset
-has to choose a reading. Those choices are what we ask you to review. You do not need to run any code.
+This dataset gives the CTCAE grade a correct program should assign to each of 1,057 synthetic laboratory
+results, under CTCAE v5.0 and v6.0. We ask reviewers to check those expected grades against the two CTCAE documents,
+one clinical area at a time. You do not need to run any code or to have a GitHub account.
 
-Each question below names the convention it belongs to. The full wording, the default reading and the alternative
-are in [conventions.md](conventions.md) under that name. Please answer in your own words: agree, disagree, or "it
-depends on", and why.
+## For clinical reviewers
 
-## For oncologists and drug safety physicians
+Oncologists, drug safety physicians and laboratory medicine specialists: pick one area, go through its records and
+tell us where you would grade differently.
 
-1. **Symptoms and interventions are unknown** (CLINICAL_QUALIFIERS). A lab result does not say whether the patient
-   had symptoms, received treatment or was on anticoagulation. The dataset assumes no symptoms, no intervention and
-   no anticoagulation. Example: sodium 127 mmol/L is v5 grade 2 ("125-129 mmol/L and asymptomatic"), never grade 3;
-   potassium below LLN down to 3.0 mmol/L is grade 1, not the symptomatic grade 2. Is assuming the patient is
-   asymptomatic the right default for a lab-only grade?
+### 1. Pick an area
 
-2. **Amylase and lipase** (ENZYME_SYMPTOM_WORST). Here the grade also depends on symptoms, but the dataset takes the
-   opposite default: worst case. Amylase above 5 x ULN is grade 4, above 2 x ULN is grade 3. The alternative (no
-   symptoms) gives grade 3 above 5 x ULN and never grade 4. Should enzymes be treated differently from question 1,
-   and which default would you expect in a safety table?
+| Area | Tests, with the LBTESTCD code to filter on | Records | Of which CORE and BASELINE |
+|---|---|---|---|
+| Liver | Alanine Aminotransferase (ALT); Aspartate Aminotransferase (AST); Alkaline Phosphatase (ALP); Bilirubin (BILI); Gamma Glutamyl Transferase (GGT); Albumin (ALB) | 259 | 239 |
+| Kidney | Creatinine (CREAT); Creatinine Clearance (CREATCLR); Glomerular Filtration Rate (GFR); GFR from Creatinine Adjusted for BSA (GFRBSCRT); Protein Excretion Rate (PROTEXR); Urea (UREA) | 139 | 127 |
+| Hematology | Hemoglobin (HGB); Leukocytes (WBC); Neutrophils (NEUT); Lymphocytes (LYM); Eosinophils (EOS); Platelets (PLAT); CD4 Lymphocytes (CD4); Methemoglobin/Total Hemoglobin (HGBMHGB); Haptoglobin (HAPTOG) | 213 | 173 |
+| Coagulation | Activated Partial Thromboplastin Time (APTT); Prothrombin Intl. Normalized Ratio (INR); Fibrinogen (FIBRINO) | 86 | 80 |
+| Electrolytes and minerals | Sodium (SODIUM); Potassium (K); Calcium Corrected (CACR); Calcium, Ionized (CAION); Magnesium (MG); Phosphate (PHOS); Bicarbonate (BICARB) | 179 | 151 |
+| Glucose and lipids | Glucose (GLUC); Cholesterol (CHOL); HDL Cholesterol (HDL); LDL Cholesterol (LDL); Triglycerides (TRIG) | 113 | 96 |
+| Enzymes and other chemistry | Amylase (AMYLASE); Lipase (LIPASET); Creatine Kinase (CK); Lactate Dehydrogenase (LDH); Troponin I (TROPONI); Troponin T (TROPONT); Urate (URATE); 25-Hydroxyvit D2 + 25-Hydroxyvit D3 (VTD2D3IT) | 68 | 68 |
 
-3. **"Present" in v6 lymphopenia and neutrophil count increased** (PRESENT_AS_LIMIT). v6 grade 1 says only
-   "Present". The dataset reads it as lymphocytes below LLN and neutrophils above ULN. The alternative is that
-   "Present" is a clinical judgement and no lab-only grade can be given. Which reading do you use?
+The records of the modules CORE and BASELINE carry the clinical content: every CTCAE threshold of both versions,
+with a record exactly at the threshold, one reporting step above and one below, for a subject with a normal baseline
+(CORE) and for subjects with an abnormal baseline or none (BASELINE). The other modules (MISSING, NOTDONE, UNITS,
+CATEGORY) test how a program handles missing results, other units and other specimens. Review them if you wish.
 
-4. **v5 hyperglycemia** (HYPERGLY_V5_LABONLY). v5 grades hyperglycemia by treatment, not by glucose value. The
-   dataset gives grade 1 when glucose is above ULN and above baseline, and never a higher grade from lab data. The
-   alternative applies the numeric thresholds of v4.03 and v6 under v5 as well. Is grade 1 as the ceiling sensible?
+### 2. Open the records
 
-5. **v6 fasting glucose** (FASTING_NOT_EVALUATED). v6 grades 1 and 2 refer to fasting glucose. The dataset has no
-   fasting flag and grades every glucose result as if fasting. Would you restrict grades 1 and 2 to fasting samples?
+Download [data/records.csv](../data/records.csv) and open it in a spreadsheet program. Filter the column LBTESTCD
+to the tests of your area and the column MODULE to CORE and BASELINE. One row is one laboratory result. The columns
+to read:
 
-6. **What counts as an abnormal baseline** (BASELINE_ABNORMAL_DEF). Liver tests, creatinine and fibrinogen grade
-   differently when the baseline was abnormal. The dataset calls a baseline abnormal when it is outside its own
-   normal range in the direction being graded (above ULN for ALT, below LLN for fibrinogen). Does that match your
-   understanding of "if baseline was abnormal"?
+| Column | What it holds |
+|---|---|
+| LBTEST, LBSPEC | the test and the specimen |
+| VAL, UNIT, LLN, ULN | the result, its unit and its normal range |
+| BASE_VAL, BASE_LLN, BASE_ULN | the baseline result of the subject and its normal range; BASELINE_FLAG = Y marks the baseline record itself |
+| DESCRIPTION | where the value sits, for example "exactly ULN (145)" or "1 step below baseline (80)" |
+| EXP_GRADE_LOW_V5, EXP_TERM_LOW_V5 | the expected CTCAE v5.0 grade and term for a low result (for sodium: Hyponatremia) |
+| EXP_GRADE_HIGH_V5, EXP_TERM_HIGH_V5 | the same for a high result (for sodium: Hypernatremia) |
+| EXP_GRADE_LOW_V6, EXP_TERM_LOW_V6, EXP_GRADE_HIGH_V6, EXP_TERM_HIGH_V6 | the same under CTCAE v6.0 |
+| CONVENTIONS | the readings of the CTCAE wording that the expected grade relies on, if any (step 4) |
 
-7. **v5 creatinine and baseline** (CREAT_BASELINE_ARM). v5 lists ">1.5 - 3.0 x baseline" next to ">1.5 - 3.0 x ULN"
-   without saying when the baseline clause applies. The dataset applies it whatever the baseline, so creatinine that
-   doubles from a low baseline can be grade 2 while still inside the normal range. v6 limits the baseline clause to
-   a baseline below LLN. Should v5 be read the same way?
+### 3. Check each record against CTCAE
 
-8. **Fibrinogen with an abnormal baseline** (FIBRINOGEN_ARMS). With a baseline below LLN, the percent-decrease
-   clauses apply: any decrease is grade 1, 25% grade 2, 50% grade 3, 75% grade 4, and below 0.5 g/L is always grade
-   4. Is that how you read the "if abnormal" clauses?
+Work out the grade of the result from CTCAE v5.0 (NCI, published 27-Nov-2017) and from CTCAE v6.0 (NCI, published
+22-Jul-2025; PDF dated 20-Jan-2026), and compare it with the expected grade. The EXP_TERM columns give the CTCAE term
+to look up. For the exact grade cells behind a record, take the codes in its RULE_IDS column to
+[data/criteria.csv](../data/criteria.csv), which quotes each cell (WORDING) with the page of the CTCAE document
+(SOURCE_PAGE).
 
-9. **Hemoglobin increased** (HGB_INCREASE_REF). v5 says "Increase in >0 - 2 g/dL" without saying increase above
-   what. The dataset measures it above ULN, or above the baseline when the baseline was already above ULN. v6 says
-   "above ULN" outright. Do you agree for v5?
+How to read the expected grades:
 
-10. **Kidney function** (CRCL_V6_BELOW_RANGE, CREATCLR_TERM_BY_VERSION). v6 creatinine clearance decreased stops
-    at grade 3 ("10 - 25 ml/min") and sends grades 4 and 5 to acute or chronic kidney disease. The dataset grades
-    values below 10 mL/min as grade 3. Under v5, creatinine clearance is graded with chronic kidney disease. Are both
-    acceptable for a lab-only grade?
+- Grade 0 means the result meets no grade of that term.
+- A blank grade next to a term means no grade can be given, for example because the normal range is missing.
+- A blank grade with a blank term means CTCAE has no laboratory criterion for that test in that direction and
+  version.
+- The expected grades run from 0 to 4. Grade 5 (death) is never derived from a laboratory result.
+- The normal ranges are example adult ranges from public sources, listed at the end of the README. You are checking
+  the grade given the range.
 
-11. **Phosphate** (PHOS_LABONLY). Grade 1 is "laboratory finding only"; higher grades are clinical. The dataset gives
-    grade 1 when phosphate is outside the normal range and never more. Agree?
+### 4. Where the CTCAE wording leaves room
 
-## For laboratory medicine and clinical chemistry
-
-12. **Normal ranges** ([data/analytes.csv](../data/analytes.csv), columns LLN_SI and ULN_SI). The default ranges are
-    the adult ranges of the ABIM Laboratory Test Reference Ranges (January 2026), converted to SI: the female range
-    where ABIM gives two, 0 as the lower limit where only an upper limit is given. INR is from MedlinePlus, GFR from
-    the KDIGO G1 category. Do any look wrong for an adult reference population?
-
-13. **Unit conversions** ([data/units.csv](../data/units.csv)). Each row is a factor from a reported unit to the SI
-    unit used for grading. Are the factors right, and are common reported units missing?
-
-14. **Units the dataset refuses to grade** (UNIT_GUARD). A blank unit makes any result not gradable, except for
-    INR, which has no unit. A unit the dataset cannot convert is not gradable when the criterion is an absolute value
-    (for example hemoglobin reported in mg/L), but is accepted when the criterion is a multiple of ULN, LLN or
-    baseline (for example ALT in ukat/L), because the unit cancels. Is that the right line to draw?
+A laboratory result does not say whether the patient had symptoms, was treated or was fasting, and some CTCAE cells
+can be read in more than one way. In those cases the dataset follows one reading. The record names it in the
+CONVENTIONS column, and [conventions.md](conventions.md) gives the CTCAE wording, the reading the dataset follows and
+the alternative under that name. If you disagree with a reading, tell us once and name the convention. There is no
+need to list its records.
 
 ## For statistical programmers
 
 Run your grading program against the dataset as the README describes, and tell us which records disagree with it
 and why. A disagreement is either a bug in the program, a different reading of the wording (then it belongs to one
-of the questions above), or an error in the dataset.
+of the conventions in [conventions.md](conventions.md)), or an error in the dataset.
 
 ## How to respond
 
-Open an issue on the repository, one per question or per finding, quoting the question number or convention name.
-To dispute a specific expected grade, use the "Dispute an expectation" issue template, which asks for the record
-and the CTCAE wording. Replies by message to the person who invited you are welcome too.
+Tell us which area and which CTCAE version you checked, and for every record you would grade differently: its
+RECORD_ID, the grade you expect and the CTCAE wording that decides it. If you checked an area and would change
+nothing, tell us that too.
+
+Open an issue on the repository, one per finding. To dispute a specific expected grade, use the "Dispute an
+expectation" issue template, which asks for the record and the CTCAE wording. Replies by message to the person who
+invited you are welcome too.
 
 Reviewers who agree to be named are listed in the Acknowledgements of the README, with the area they reviewed.
 Nobody is named without their consent.

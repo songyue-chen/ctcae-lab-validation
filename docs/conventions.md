@@ -37,17 +37,17 @@ validate against the undisputed criteria alone by excluding them.
 #### INTEGER_RANGE: Integer ranges read up to the neighbouring bound
 
 - Versions: 5 6; tests: GFRBSCRT GFR CREATCLR SODIUM; CONVENTION_DEP = Y
-- CTCAE wording: "eGFR or CrCl 59 - 30 ml/min/1.73 m2" and "29 - 15 ml/min/1.73 m2" (v5 chronic kidney disease), "26 - 49 ml/min" and "10 - 25 ml/min" (v6 creatinine clearance decreased), "125-129 mmol/L" (v5 hyponatremia)
-- Default choice: An integer range is read as the real interval reaching the neighbouring grade bound: 59 - 30 => <60 and >=30; 29 - 15 => <30 and >=15; 26 - 49 => <50 and >=26; 10 - 25 => <26 and >=10; 125-129 => <130 and >=125.
+- CTCAE wording: "eGFR or CrCl 59 - 30 ml/min/1.73 m2" and "29 - 15 ml/min/1.73 m2" (v5 chronic kidney disease), "26 - 49 ml/min" and "10 - 25 ml/min" (v6 creatinine clearance decreased), "125-129 mmol/L" and "120-124 mmol/L" (v5 hyponatremia)
+- Default choice: An integer range is read as the real interval reaching the neighbouring grade bound: 59 - 30 => <60 and >=30; 29 - 15 => <30 and >=15; 26 - 49 => <50 and >=26; 10 - 25 => <26 and >=10; 125-129 => <130 and >=125; 120-124 => <125 and >=120.
 - Alternative choice: Read integer ranges literally (a non-integer value between two ranges is ungraded)
-- Note: v6 rewrites the kidney ranges as "<60 - 30" and "<30 - 15", confirming the reading.
+- Note: v6 rewrites the kidney ranges as "<60 - 30" and "<30 - 15" and the sodium ranges as "125 - <130" and "120 - <125", confirming the reading.
 
 #### SODIUM_V5_GAP: v5 hyponatremia gap between 124 and 125 mmol/L
 
 - Versions: 5; tests: SODIUM; CONVENTION_DEP = Y
 - CTCAE wording: "125-129 mmol/L and asymptomatic" (grade 2); "120-124 mmol/L regardless of symptoms" (grade 3)
-- Default choice: Grade 3 is <=124 (literal upper bound of the integer range) and grade 2 is <130, so a value such as 124.5 mmol/L is grade 2.
-- Alternative choice: Grade 3 as <125 (as v6 writes it)
+- Default choice: The gap belongs to grade 3: "120-124" is read as >=120 and <125, the way INTEGER_RANGE reads every integer range and the way v6 writes it ("120 - <125"), so a value such as 124.5 mmol/L is grade 3.
+- Alternative choice: Grade 3 as <=124 (literal upper bound of the integer range), so 124.5 mmol/L is grade 2
 
 #### CRCL_V6_BELOW_RANGE: v6 creatinine clearance below 10 mL/min
 
@@ -144,9 +144,9 @@ validate against the undisputed criteria alone by excluding them.
 #### HGB_INCREASE_REF: Reference for "Increase in >x g/dL"
 
 - Versions: 5 6; tests: HGB; CONVENTION_DEP = Y
-- CTCAE wording: v5: "Increase in >0 - 2 g/dL", "Increase in >2 - 4 g/dL", "Increase in >4 g/dL"; v6: the same followed by "above ULN"
-- Default choice: v5: the increase is measured above the baseline when the baseline is >ULN and above ULN otherwise; v6: always above ULN.
-- Alternative choice: v5: always above ULN
+- CTCAE wording: v5: "Increase in >0 - 2 g/dL", "Increase in >2 - 4 g/dL", "Increase in >4 g/dL", with the definition "increased levels of hemoglobin above normal"; v6: the same grades followed by "above ULN"
+- Default choice: The increase is measured above ULN in both versions. The v5 grade cells do not name the reference; the v5 definition says "above normal" and v6 writes "above ULN".
+- Alternative choice: v5: the increase is measured above the baseline when the baseline is >ULN and above ULN otherwise
 
 #### PROTEINURIA_24H: Urinary protein graded from the 24-hour excretion only
 
