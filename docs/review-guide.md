@@ -82,9 +82,8 @@ Tell us which area and which CTCAE version you checked, and for every record you
 RECORD_ID, the grade you expect and the CTCAE wording that decides it. If you checked an area and would change
 nothing, tell us that too.
 
-Open an issue on the repository, one per finding. To dispute a specific expected grade, use the "Dispute an
-expectation" issue template, which asks for the record and the CTCAE wording. Replies by message to the person who
-invited you are welcome too.
+Open an issue on the repository (Issues, then New issue), one per finding, with those details. Replies by message
+to the person who invited you are welcome too.
 
 Reviewers who agree to be named are listed in the Acknowledgements of the README, with the area they reviewed.
 Nobody is named without their consent.
