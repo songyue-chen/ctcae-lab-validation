@@ -131,13 +131,13 @@ c('INCLUSIVE_START','GRADING','Range written without a leading ">" starts inclus
   'A range written "a - b" or ">=a" includes its lower bound (comparator >=); a range written ">a - b" or ">a" excludes it (comparator >). LOW-direction ranges "<a - b" use <.',
   'Read every lower bound as exclusive (>)', '', '5 6', 'ALP ALT AST BILI GGT TRIG', 'Y', 'v5 bilirubin writes "> 1.0 - 1.5 x baseline" and therefore stays exclusive.')
 c('INTEGER_RANGE','GRADING','Integer ranges read up to the neighbouring bound',
-  '"eGFR or CrCl 59 - 30 ml/min/1.73 m2" and "29 - 15 ml/min/1.73 m2" (v5 chronic kidney disease), "26 - 49 ml/min" and "10 - 25 ml/min" (v6 creatinine clearance decreased), "125-129 mmol/L" (v5 hyponatremia)',
-  'An integer range is read as the real interval reaching the neighbouring grade bound: 59 - 30 => <60 and >=30; 29 - 15 => <30 and >=15; 26 - 49 => <50 and >=26; 10 - 25 => <26 and >=10; 125-129 => <130 and >=125.',
-  'Read integer ranges literally (a non-integer value between two ranges is ungraded)', '', '5 6', 'GFRBSCRT GFR CREATCLR SODIUM', 'Y', 'v6 rewrites the kidney ranges as "<60 - 30" and "<30 - 15", confirming the reading.')
+  '"eGFR or CrCl 59 - 30 ml/min/1.73 m2" and "29 - 15 ml/min/1.73 m2" (v5 chronic kidney disease), "26 - 49 ml/min" and "10 - 25 ml/min" (v6 creatinine clearance decreased), "125-129 mmol/L" and "120-124 mmol/L" (v5 hyponatremia)',
+  'An integer range is read as the real interval reaching the neighbouring grade bound: 59 - 30 => <60 and >=30; 29 - 15 => <30 and >=15; 26 - 49 => <50 and >=26; 10 - 25 => <26 and >=10; 125-129 => <130 and >=125; 120-124 => <125 and >=120.',
+  'Read integer ranges literally (a non-integer value between two ranges is ungraded)', '', '5 6', 'GFRBSCRT GFR CREATCLR SODIUM', 'Y', 'v6 rewrites the kidney ranges as "<60 - 30" and "<30 - 15" and the sodium ranges as "125 - <130" and "120 - <125", confirming the reading.')
 c('SODIUM_V5_GAP','GRADING','v5 hyponatremia gap between 124 and 125 mmol/L',
   '"125-129 mmol/L and asymptomatic" (grade 2); "120-124 mmol/L regardless of symptoms" (grade 3)',
-  'Grade 3 is <=124 (literal upper bound of the integer range) and grade 2 is <130, so a value such as 124.5 mmol/L is grade 2.',
-  'Grade 3 as <125 (as v6 writes it)', '', '5', 'SODIUM', 'Y', '')
+  'The gap belongs to grade 3: "120-124" is read as >=120 and <125, the way INTEGER_RANGE reads every integer range and the way v6 writes it ("120 - <125"), so a value such as 124.5 mmol/L is grade 3.',
+  'Grade 3 as <=124 (literal upper bound of the integer range), so 124.5 mmol/L is grade 2', '', '5', 'SODIUM', 'Y', '')
 c('CRCL_V6_BELOW_RANGE','GRADING','v6 creatinine clearance below 10 mL/min',
   '"10 - 25 ml/min" (grade 3); grades 4 and 5: "Report Grade 4 and 5 as Renal and urinary disorders: Acute kidney injury or Chronic kidney disease"',
   'Values below 10 mL/min are graded 3, the highest laboratory-defined grade of the term.',
@@ -191,9 +191,9 @@ c('FIBRINOGEN_ARMS','GRADING','Fibrinogen normal- and abnormal-baseline clauses'
   'With a normal baseline (>=LLN) the LLN-multiple clauses apply. With an abnormal baseline (<LLN) the percent-decrease clauses apply: grade 1 needs any decrease (percent change <0; a value equal to the baseline is grade 0), grade 2 <=-25%, grade 3 <=-50%, grade 4 <=-75%. The absolute clause <0.5 g/L is grade 4 in both arms.',
   'Apply the LLN-multiple clauses in both arms and take the worse grade', '', '5 6', 'FIBRINO', 'Y', 'Percent change = (value - baseline) / baseline x 100, computed in double precision.')
 c('HGB_INCREASE_REF','GRADING','Reference for "Increase in >x g/dL"',
-  'v5: "Increase in >0 - 2 g/dL", "Increase in >2 - 4 g/dL", "Increase in >4 g/dL"; v6: the same followed by "above ULN"',
-  'v5: the increase is measured above the baseline when the baseline is >ULN and above ULN otherwise; v6: always above ULN.',
-  'v5: always above ULN', '', '5 6', 'HGB', 'Y', '')
+  'v5: "Increase in >0 - 2 g/dL", "Increase in >2 - 4 g/dL", "Increase in >4 g/dL", with the definition "increased levels of hemoglobin above normal"; v6: the same grades followed by "above ULN"',
+  'The increase is measured above ULN in both versions. The v5 grade cells do not name the reference; the v5 definition says "above normal" and v6 writes "above ULN".',
+  'v5: the increase is measured above the baseline when the baseline is >ULN and above ULN otherwise', '', '5 6', 'HGB', 'Y', '')
 c('MISSING_LIMIT','DATA','Normal-range limit missing','',
   'Clauses are evaluated from grade 4 downwards and the highest satisfied clause gives the grade. A clause that needs a missing limit or a missing baseline is unevaluable. If no clause is satisfied and at least one clause was unevaluable, the grade is missing (not gradable); absolute thresholds still grade when they are satisfied. The expected term is populated.',
   'Grade 0 instead of missing', 'UNGRADABLE_ZERO', '5 6', 'ALL', 'Y', '')

@@ -3941,9 +3941,9 @@ RECORD_ID,VERSION,PROFILE,DIRECTION,GRADE,TERM,BASE_GRADE
 622,6,DEFAULT,LOW,3,Hyponatremia,0
 622,6,DEFAULT,HIGH,0,Hypernatremia,0
 622,6,DEFAULT,WORST,3,Hyponatremia,0
-623,5,DEFAULT,LOW,2,Hyponatremia,0
+623,5,DEFAULT,LOW,3,Hyponatremia,0
 623,5,DEFAULT,HIGH,0,Hypernatremia,0
-623,5,DEFAULT,WORST,2,Hyponatremia,0
+623,5,DEFAULT,WORST,3,Hyponatremia,0
 623,6,DEFAULT,LOW,3,Hyponatremia,0
 623,6,DEFAULT,HIGH,0,Hypernatremia,0
 623,6,DEFAULT,WORST,3,Hyponatremia,0
@@ -4998,122 +4998,122 @@ RECORD_ID,VERSION,PROFILE,DIRECTION,GRADE,TERM,BASE_GRADE
 797,6,DEFAULT,HIGH,3,Hemoglobin increased,0
 797,6,DEFAULT,WORST,3,Hemoglobin increased,0
 798,5,DEFAULT,LOW,0,Anemia,0
-798,5,DEFAULT,HIGH,0,Hemoglobin increased,0
-798,5,DEFAULT,WORST,0,,0
+798,5,DEFAULT,HIGH,1,Hemoglobin increased,1
+798,5,DEFAULT,WORST,1,Hemoglobin increased,1
 798,6,DEFAULT,LOW,0,Anemia,0
 798,6,DEFAULT,HIGH,1,Hemoglobin increased,1
 798,6,DEFAULT,WORST,1,Hemoglobin increased,1
 799,5,DEFAULT,LOW,0,Anemia,0
-799,5,DEFAULT,HIGH,0,Hemoglobin increased,0
-799,5,DEFAULT,WORST,0,,0
+799,5,DEFAULT,HIGH,0,Hemoglobin increased,1
+799,5,DEFAULT,WORST,0,,1
 799,6,DEFAULT,LOW,0,Anemia,0
 799,6,DEFAULT,HIGH,0,Hemoglobin increased,1
 799,6,DEFAULT,WORST,0,,1
 800,5,DEFAULT,LOW,0,Anemia,0
-800,5,DEFAULT,HIGH,0,Hemoglobin increased,0
-800,5,DEFAULT,WORST,0,,0
+800,5,DEFAULT,HIGH,0,Hemoglobin increased,1
+800,5,DEFAULT,WORST,0,,1
 800,6,DEFAULT,LOW,0,Anemia,0
 800,6,DEFAULT,HIGH,0,Hemoglobin increased,1
 800,6,DEFAULT,WORST,0,,1
 801,5,DEFAULT,LOW,0,Anemia,0
-801,5,DEFAULT,HIGH,0,Hemoglobin increased,0
-801,5,DEFAULT,WORST,0,,0
+801,5,DEFAULT,HIGH,0,Hemoglobin increased,1
+801,5,DEFAULT,WORST,0,,1
 801,6,DEFAULT,LOW,0,Anemia,0
 801,6,DEFAULT,HIGH,0,Hemoglobin increased,1
 801,6,DEFAULT,WORST,0,,1
 802,5,DEFAULT,LOW,0,Anemia,0
-802,5,DEFAULT,HIGH,0,Hemoglobin increased,0
-802,5,DEFAULT,WORST,0,,0
+802,5,DEFAULT,HIGH,1,Hemoglobin increased,1
+802,5,DEFAULT,WORST,1,Hemoglobin increased,1
 802,6,DEFAULT,LOW,0,Anemia,0
 802,6,DEFAULT,HIGH,1,Hemoglobin increased,1
 802,6,DEFAULT,WORST,1,Hemoglobin increased,1
 803,5,DEFAULT,LOW,0,Anemia,0
-803,5,DEFAULT,HIGH,0,Hemoglobin increased,0
-803,5,DEFAULT,WORST,0,,0
+803,5,DEFAULT,HIGH,1,Hemoglobin increased,1
+803,5,DEFAULT,WORST,1,Hemoglobin increased,1
 803,6,DEFAULT,LOW,0,Anemia,0
 803,6,DEFAULT,HIGH,1,Hemoglobin increased,1
 803,6,DEFAULT,WORST,1,Hemoglobin increased,1
 804,5,DEFAULT,LOW,0,Anemia,0
-804,5,DEFAULT,HIGH,0,Hemoglobin increased,0
-804,5,DEFAULT,WORST,0,,0
+804,5,DEFAULT,HIGH,1,Hemoglobin increased,1
+804,5,DEFAULT,WORST,1,Hemoglobin increased,1
 804,6,DEFAULT,LOW,0,Anemia,0
 804,6,DEFAULT,HIGH,1,Hemoglobin increased,1
 804,6,DEFAULT,WORST,1,Hemoglobin increased,1
 805,5,DEFAULT,LOW,0,Anemia,0
-805,5,DEFAULT,HIGH,1,Hemoglobin increased,0
-805,5,DEFAULT,WORST,1,Hemoglobin increased,0
+805,5,DEFAULT,HIGH,1,Hemoglobin increased,1
+805,5,DEFAULT,WORST,1,Hemoglobin increased,1
 805,6,DEFAULT,LOW,0,Anemia,0
 805,6,DEFAULT,HIGH,1,Hemoglobin increased,1
 805,6,DEFAULT,WORST,1,Hemoglobin increased,1
 806,5,DEFAULT,LOW,0,Anemia,0
-806,5,DEFAULT,HIGH,1,Hemoglobin increased,0
-806,5,DEFAULT,WORST,1,Hemoglobin increased,0
+806,5,DEFAULT,HIGH,1,Hemoglobin increased,1
+806,5,DEFAULT,WORST,1,Hemoglobin increased,1
 806,6,DEFAULT,LOW,0,Anemia,0
 806,6,DEFAULT,HIGH,1,Hemoglobin increased,1
 806,6,DEFAULT,WORST,1,Hemoglobin increased,1
 807,5,DEFAULT,LOW,0,Anemia,0
-807,5,DEFAULT,HIGH,1,Hemoglobin increased,0
-807,5,DEFAULT,WORST,1,Hemoglobin increased,0
+807,5,DEFAULT,HIGH,1,Hemoglobin increased,1
+807,5,DEFAULT,WORST,1,Hemoglobin increased,1
 807,6,DEFAULT,LOW,0,Anemia,0
 807,6,DEFAULT,HIGH,1,Hemoglobin increased,1
 807,6,DEFAULT,WORST,1,Hemoglobin increased,1
 808,5,DEFAULT,LOW,0,Anemia,0
-808,5,DEFAULT,HIGH,1,Hemoglobin increased,0
-808,5,DEFAULT,WORST,1,Hemoglobin increased,0
+808,5,DEFAULT,HIGH,2,Hemoglobin increased,1
+808,5,DEFAULT,WORST,2,Hemoglobin increased,1
 808,6,DEFAULT,LOW,0,Anemia,0
 808,6,DEFAULT,HIGH,2,Hemoglobin increased,1
 808,6,DEFAULT,WORST,2,Hemoglobin increased,1
 809,5,DEFAULT,LOW,0,Anemia,0
-809,5,DEFAULT,HIGH,1,Hemoglobin increased,0
-809,5,DEFAULT,WORST,1,Hemoglobin increased,0
+809,5,DEFAULT,HIGH,2,Hemoglobin increased,1
+809,5,DEFAULT,WORST,2,Hemoglobin increased,1
 809,6,DEFAULT,LOW,0,Anemia,0
 809,6,DEFAULT,HIGH,2,Hemoglobin increased,1
 809,6,DEFAULT,WORST,2,Hemoglobin increased,1
 810,5,DEFAULT,LOW,0,Anemia,0
-810,5,DEFAULT,HIGH,1,Hemoglobin increased,0
-810,5,DEFAULT,WORST,1,Hemoglobin increased,0
+810,5,DEFAULT,HIGH,2,Hemoglobin increased,1
+810,5,DEFAULT,WORST,2,Hemoglobin increased,1
 810,6,DEFAULT,LOW,0,Anemia,0
 810,6,DEFAULT,HIGH,2,Hemoglobin increased,1
 810,6,DEFAULT,WORST,2,Hemoglobin increased,1
 811,5,DEFAULT,LOW,0,Anemia,0
-811,5,DEFAULT,HIGH,2,Hemoglobin increased,0
-811,5,DEFAULT,WORST,2,Hemoglobin increased,0
+811,5,DEFAULT,HIGH,2,Hemoglobin increased,1
+811,5,DEFAULT,WORST,2,Hemoglobin increased,1
 811,6,DEFAULT,LOW,0,Anemia,0
 811,6,DEFAULT,HIGH,2,Hemoglobin increased,1
 811,6,DEFAULT,WORST,2,Hemoglobin increased,1
 812,5,DEFAULT,LOW,0,Anemia,0
-812,5,DEFAULT,HIGH,2,Hemoglobin increased,0
-812,5,DEFAULT,WORST,2,Hemoglobin increased,0
+812,5,DEFAULT,HIGH,2,Hemoglobin increased,1
+812,5,DEFAULT,WORST,2,Hemoglobin increased,1
 812,6,DEFAULT,LOW,0,Anemia,0
 812,6,DEFAULT,HIGH,2,Hemoglobin increased,1
 812,6,DEFAULT,WORST,2,Hemoglobin increased,1
 813,5,DEFAULT,LOW,0,Anemia,0
-813,5,DEFAULT,HIGH,2,Hemoglobin increased,0
-813,5,DEFAULT,WORST,2,Hemoglobin increased,0
+813,5,DEFAULT,HIGH,2,Hemoglobin increased,1
+813,5,DEFAULT,WORST,2,Hemoglobin increased,1
 813,6,DEFAULT,LOW,0,Anemia,0
 813,6,DEFAULT,HIGH,2,Hemoglobin increased,1
 813,6,DEFAULT,WORST,2,Hemoglobin increased,1
 814,5,DEFAULT,LOW,0,Anemia,0
-814,5,DEFAULT,HIGH,2,Hemoglobin increased,0
-814,5,DEFAULT,WORST,2,Hemoglobin increased,0
+814,5,DEFAULT,HIGH,3,Hemoglobin increased,1
+814,5,DEFAULT,WORST,3,Hemoglobin increased,1
 814,6,DEFAULT,LOW,0,Anemia,0
 814,6,DEFAULT,HIGH,3,Hemoglobin increased,1
 814,6,DEFAULT,WORST,3,Hemoglobin increased,1
 815,5,DEFAULT,LOW,0,Anemia,0
-815,5,DEFAULT,HIGH,2,Hemoglobin increased,0
-815,5,DEFAULT,WORST,2,Hemoglobin increased,0
+815,5,DEFAULT,HIGH,3,Hemoglobin increased,1
+815,5,DEFAULT,WORST,3,Hemoglobin increased,1
 815,6,DEFAULT,LOW,0,Anemia,0
 815,6,DEFAULT,HIGH,3,Hemoglobin increased,1
 815,6,DEFAULT,WORST,3,Hemoglobin increased,1
 816,5,DEFAULT,LOW,0,Anemia,0
-816,5,DEFAULT,HIGH,2,Hemoglobin increased,0
-816,5,DEFAULT,WORST,2,Hemoglobin increased,0
+816,5,DEFAULT,HIGH,3,Hemoglobin increased,1
+816,5,DEFAULT,WORST,3,Hemoglobin increased,1
 816,6,DEFAULT,LOW,0,Anemia,0
 816,6,DEFAULT,HIGH,3,Hemoglobin increased,1
 816,6,DEFAULT,WORST,3,Hemoglobin increased,1
 817,5,DEFAULT,LOW,0,Anemia,0
-817,5,DEFAULT,HIGH,3,Hemoglobin increased,0
-817,5,DEFAULT,WORST,3,Hemoglobin increased,0
+817,5,DEFAULT,HIGH,3,Hemoglobin increased,1
+817,5,DEFAULT,WORST,3,Hemoglobin increased,1
 817,6,DEFAULT,LOW,0,Anemia,0
 817,6,DEFAULT,HIGH,3,Hemoglobin increased,1
 817,6,DEFAULT,WORST,3,Hemoglobin increased,1

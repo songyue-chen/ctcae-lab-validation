@@ -96,7 +96,6 @@ def implied_comparator(clause, direction, operand, convention):
         return c
     if re.match(r'\d', body):                      # range without a leading sign
         if direction == 'HIGH': return '>='        # inclusive lower bound (INCLUSIVE_START)
-        if 'SODIUM_V5_GAP' in convention and body.startswith('120-124'): return '<='
         return '<'                                  # integer range on a LOW scale -> strict bound (INTEGER_RANGE)
     return None
 
@@ -155,10 +154,7 @@ def resimulate(ver, test, d, g, base, CL):
         op = r['OPERAND']
         if op == 'VALUE': x = g['val']
         elif op == 'PCHG': x = None if bval in (None, 0) else (g['val'] - bval) / abs(bval) * 100
-        elif op == 'EXCESS_ULN': x = None if g['hi'] is None else g['val'] - g['hi']
-        else:
-            ref = bval if base_high else g['hi']
-            x = None if ref is None else g['val'] - ref
+        else: x = None if g['hi'] is None else g['val'] - g['hi']                    # EXCESS_ULN
         if tv[0] == 'NUM': t = tv[1]
         else:
             ref = {'ULN': g['hi'], 'LLN': g['lo'], 'BASE': bval}[tv[1]]

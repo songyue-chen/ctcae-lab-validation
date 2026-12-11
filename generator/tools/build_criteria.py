@@ -217,9 +217,9 @@ for v in B:
     # ----- sodium LOW differs by version
     if v == 5:
         R(5, 'SODIUM', 'LOW', 1, 'Hyponatremia', '<LLN - 130 mmol/L', '<', 'LLN')
-        R(5, 'SODIUM', 'LOW', 2, 'Hyponatremia', '125-129 mmol/L and asymptomatic', '<', '130', qual='ASYMPTOMATIC', conv='INTEGER_RANGE SODIUM_V5_GAP CLINICAL_QUALIFIERS', note='Integer range read as >=125 and <130')
+        R(5, 'SODIUM', 'LOW', 2, 'Hyponatremia', '125-129 mmol/L and asymptomatic', '<', '130', qual='ASYMPTOMATIC', conv='INTEGER_RANGE CLINICAL_QUALIFIERS', note='Integer range read as >=125 and <130')
         R(5, 'SODIUM', 'LOW', 3, 'Hyponatremia', '125-129 mmol/L symptomatic', '<', '130', qual='SYMPTOMATIC', conv='INTEGER_RANGE CLINICAL_QUALIFIERS')
-        R(5, 'SODIUM', 'LOW', 3, 'Hyponatremia', '120-124 mmol/L regardless of symptoms', '<=', '124', conv='INTEGER_RANGE SODIUM_V5_GAP', note='Literal upper bound 124: 124.5 mmol/L is grade 2 (convention SODIUM_V5_GAP)')
+        R(5, 'SODIUM', 'LOW', 3, 'Hyponatremia', '120-124 mmol/L regardless of symptoms', '<', '125', conv='INTEGER_RANGE SODIUM_V5_GAP', note='Integer range read as >=120 and <125, as v6 writes it: 124.5 mmol/L is grade 3 (convention SODIUM_V5_GAP)')
         R(5, 'SODIUM', 'LOW', 4, 'Hyponatremia', '<120 mmol/L', '<', '120')
         N(5, 'SODIUM', 'LOW', 5, 'Hyponatremia')
     else:
@@ -283,8 +283,8 @@ for v, e in ((5, 'e'), (6, '^')):
     R(v, 'HGB', 'LOW', 3, anem, '<80 g/L', '<', '80', '8.0', note='Also written "<8.0 g/dL; <4.9 mmol/L"; "; transfusion indicated" is a clinical alternative')
     N(v, 'HGB', 'LOW', 4, anem); N(v, 'HGB', 'LOW', 5, anem)
     sfx = '' if v == 5 else ' above ULN'
-    op = 'EXCESS_BASE_OR_ULN' if v == 5 else 'EXCESS_ULN'
-    hn = 'Increase measured above the baseline when the baseline is >ULN, otherwise above ULN (convention HGB_INCREASE_REF)' if v == 5 else 'Increase measured above ULN'
+    op = 'EXCESS_ULN'
+    hn = 'Increase measured above ULN: the v5 definition says "above normal" and v6 writes "above ULN" (convention HGB_INCREASE_REF)' if v == 5 else 'Increase measured above ULN'
     R(v, 'HGB', 'HIGH', 1, 'Hemoglobin increased', 'Increase in >0 - 2 g/dL' + sfx, '>', '0', '0', operand=op, conv='HGB_INCREASE_REF', note=hn)
     R(v, 'HGB', 'HIGH', 2, 'Hemoglobin increased', 'Increase in >2 - 4 g/dL' + sfx, '>', '20', '2', operand=op, conv='HGB_INCREASE_REF')
     R(v, 'HGB', 'HIGH', 3, 'Hemoglobin increased', 'Increase in >4 g/dL' + sfx, '>', '40', '4', operand=op, conv='HGB_INCREASE_REF')

@@ -1,9 +1,9 @@
 # ctcae-lab-validation
 
-> **Clinical reviewers:** you don't need to run any code. Start with [docs/review-guide.md](docs/review-guide.md): a
-> short list of plain questions on how this dataset reads CTCAE where the wording leaves room. Reply in a GitHub
-> issue or by message to the person who invited you. Reviewers who agree to be named are listed under
-> Acknowledgements.
+> **Clinical reviewers:** you don't need to run any code. [docs/review-guide.md](docs/review-guide.md) explains how
+> to check the expected grades against CTCAE v5.0 and v6.0, one clinical area at a time (liver, kidney, hematology
+> and others). Reply in a GitHub issue or by message to the person who invited you. Reviewers who agree to be
+> named are listed under Acknowledgements.
 
 A test dataset for CTCAE laboratory grading code, versions 5.0 and 6.0. One dataset, 1,057 laboratory records, each
 with the grade and term a correct implementation must produce under both versions. Run your macro or function on
@@ -130,7 +130,7 @@ record.
 ## Acknowledgements
 
 Reviewers who agree to be named are listed here with the area they reviewed. Nobody is named without consent.
-Review of release 1.0.0 is open: see [docs/review-guide.md](docs/review-guide.md).
+Review of release 1.1.0 is open: see [docs/review-guide.md](docs/review-guide.md).
 
 ## Sources, versions, licence
 
@@ -142,5 +142,5 @@ Test Reference Ranges (American Board of Internal Medicine, January 2026), conve
 `units.csv` and rounded to the reporting precision; the female range where ABIM gives two, 0 as LLN where ABIM gives
 an upper limit only. INR 0.8 - 1.1 and the 24-hour urine creatinine and potassium ranges are from the MedlinePlus
 Medical Encyclopedia (US National Library of Medicine); GFR and eGFR >= 90 mL/min/1.73 m2 is the KDIGO normal
-category G1. Every record carries its own range, so an adopter's ranges can replace them. Dataset release 1.0.0.
+category G1. Every record carries its own range, so an adopter's ranges can replace them. Dataset release 1.1.0.
 Licence CC BY 4.0 (`LICENSE`).

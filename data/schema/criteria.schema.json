@@ -18,7 +18,7 @@
     {"name": "WORDING", "type": "string", "constraints": {"required": true}, "description": "Verbatim text of the grade cell (whitespace normalised)"},
     {"name": "CLAUSE", "type": "string", "constraints": {"required": true}, "description": "Verbatim fragment of WORDING that this row transcribes; several non-contiguous fragments are joined with '; '"},
     {"name": "COMPARATOR", "type": "string", "constraints": {"enum": [">", ">=", "<", "<="]}, "description": "Comparison of OPERAND against THRESHOLD (blank for LAB_DERIVABLE = N)"},
-    {"name": "OPERAND", "type": "string", "constraints": {"enum": ["VALUE", "PCHG", "EXCESS_ULN", "EXCESS_BASE_OR_ULN"]}, "description": "VALUE = result in UNIT_SI; PCHG = (value - baseline) / baseline x 100; EXCESS_ULN = value - ULN; EXCESS_BASE_OR_ULN = value minus the baseline when the baseline is >ULN, otherwise value minus ULN"},
+    {"name": "OPERAND", "type": "string", "constraints": {"enum": ["VALUE", "PCHG", "EXCESS_ULN"]}, "description": "VALUE = result in UNIT_SI; PCHG = (value - baseline) / baseline x 100; EXCESS_ULN = value - ULN"},
     {"name": "THRESHOLD", "type": "string", "constraints": {"pattern": "^(-?[0-9]+(\\.[0-9]+)?|([0-9]+(\\.[0-9]+)?\\*)?(ULN|LLN|BASE))$"}, "description": "Number in THRESHOLD_UNIT, or a multiple of ULN, LLN or BASE (e.g. 3*ULN, 1.5*BASE, 0.25*LLN)"},
     {"name": "THRESHOLD_UNIT", "type": "string", "description": "Unit of a numeric THRESHOLD: the analyte UNIT_SI, or % for PCHG"},
     {"name": "THRESHOLD_CONV", "type": "string", "description": "The same bound as CTCAE prints it in conventional units (number in THRESHOLD_CONV_UNIT, or ULN/LLN); blank when CTCAE gives no conventional figure"},

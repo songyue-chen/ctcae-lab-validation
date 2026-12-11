@@ -2,8 +2,10 @@
 
 ## Reviewing the dataset
 
-`docs/review-guide.md` lists the questions for clinical, laboratory and programming reviewers. Answer them in
-issues, one per question or finding.
+`docs/review-guide.md` tells clinical and laboratory reviewers how to check the expected grades against CTCAE v5.0
+and v6.0, one clinical area at a time, and tells programming reviewers how to report the records their program
+disagrees with. Report findings in issues, one per finding. The guide is generated: its text and the review areas
+(`REVIEW_AREAS`) are in `generator/build_docs.py`.
 
 ## Disputing an expected value
 
@@ -23,8 +25,8 @@ Expected values are never edited by hand. They change only through:
 2. `python3 generator/gen_records.py`, which regenerates `data/records.csv` and `data/expectations.csv`;
 3. `python3 generator/qc.py`, which must print PASS (schema validation, criteria audit, independent re-simulation
    of every expected grade, monotonicity, rule coverage);
-4. `python3 generator/build_docs.py`, which regenerates `docs/data_dictionary.md`, `docs/conventions.md` and
-   `docs/coverage.md`.
+4. `python3 generator/build_docs.py`, which regenerates `docs/data_dictionary.md`, `docs/conventions.md`,
+   `docs/coverage.md` and `docs/review-guide.md`.
 
 CI runs the same three scripts and fails when a committed file differs from the regenerated one, so commit the
 regenerated outputs together with the table change.

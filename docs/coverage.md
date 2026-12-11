@@ -10,7 +10,7 @@ direction; it is *coverable* when at least one of its clauses is applied under a
 - Records: 1057; subjects: 118; tests: 44
 - Gradable records (a grade expected in at least one version and direction): 1036
 - Records flagged CONVENTION_DEP = Y: 475
-- Records whose v5 and v6 expectations differ (VERSION_DELTA = Y): 328
+- Records whose v5 and v6 expectations differ (VERSION_DELTA = Y): 307
 
 | Module | Records | Subjects | Gradable |
 |---|---|---|---|

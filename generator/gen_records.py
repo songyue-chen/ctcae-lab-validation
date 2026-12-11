@@ -27,7 +27,7 @@ records.csv tagging
   * CONVENTIONS: the GRADING conventions of those clauses (INCLUSIVE_START and PROTEINURIA_24H only when the
     value sits exactly on the inclusive bound, INTEGER_RANGE only for a non-integer value, SODIUM_V5_GAP only
     inside the gap, CRCL_V6_BELOW_RANGE only below the printed range, ABOVE_BASELINE_WAIVED only when
-    waived, HGB_INCREASE_REF only when the baseline is the reference, FIBRINOGEN_ARMS only in the
+    waived, HGB_INCREASE_REF only when the baseline is above ULN, FIBRINOGEN_ARMS only in the
     abnormal-baseline arm, BASELINE_ABNORMAL_DEF only when the baseline is outside the range in the opposite
     direction), the qualified clauses of a higher grade the value would satisfy, and the DATA conventions
     the record state relies on. CONVENTION_DEP = Y when any of them has CONVENTION_DEP = Y in conventions.csv.
@@ -168,9 +168,6 @@ def evaluate(cl, c, flipped):
     elif cl.operand == 'PCHG':
         x = None if c.val is None or c.base in (None, 0) else (c.val - c.base) / abs(c.base) * 100
     elif cl.operand == 'EXCESS_ULN': x = None if c.val is None or c.hi is None else c.val - c.hi
-    elif cl.operand == 'EXCESS_BASE_OR_ULN':
-        ref = c.base if c.base_high else c.hi
-        x = None if c.val is None or ref is None else c.val - ref
     if cl.num is not None: t = N(cl.num)
     else:
         ref = {'ULN': c.hi, 'LLN': c.lo, 'BASE': c.base}[cl.ref]
@@ -207,16 +204,15 @@ def tag_codes(cl, c, x, t, fired, direction):
             if fired and x is not None and t is not None and x == t: out.add(code)
         elif code == 'INTEGER_RANGE':
             if not is_int_value(c.val): out.add(code)
-        elif code == 'SODIUM_V5_GAP':
-            gap = [g for g in CRIT[(cl.ver, cl.test, cl.dir)] if 'SODIUM_V5_GAP' in g.conv and g.cmp == '<=']
-            if gap and c.val is not None and c.N(gap[0].num) < c.val < c.N(gap[0].num) + 1: out.add(code)
+        elif code == 'SODIUM_V5_GAP':                  # "120-124" read as <125: the gap is the unit below the clause bound
+            if c.val is not None and c.N(cl.num) - 1 < c.val < c.N(cl.num): out.add(code)
         elif code == 'CRCL_V6_BELOW_RANGE':
             low = re.match(r'\s*(\d+(?:\.\d+)?)', cl.clause)
             if low and c.val is not None and c.val < c.N(low.group(1)): out.add(code)
         elif code == 'ABOVE_BASELINE_WAIVED':
             if cl.cond and c.base is None: out.add(code)
-        elif code == 'HGB_INCREASE_REF':
-            if cl.operand == 'EXCESS_BASE_OR_ULN' and c.base_high: out.add(code)
+        elif code == 'HGB_INCREASE_REF':               # the alternative reference (a baseline above ULN) would change the excess
+            if c.base_high: out.add(code)
         elif code == 'FIBRINOGEN_ARMS':
             if c.base_low: out.add(code)
         elif code == 'BASELINE_ABNORMAL_DEF':
@@ -284,7 +280,7 @@ def grade_direction(ver, test, spec, d, c, profile, tag=False):
     for cl in skipped:                                # a qualified clause of a higher grade the value satisfies
         if (g is None or cl.grade > g) and evaluate(cl, c, flipped)[0] is True:
             res.convs |= {x for x in cl.conv if x in ('CLINICAL_QUALIFIERS', 'ENZYME_SYMPTOM_WORST')}
-    if c.range_fallback and any(cl.arm != 'ANY' or cl.operand == 'EXCESS_BASE_OR_ULN' for cl in rows):
+    if c.range_fallback and any(cl.arm != 'ANY' for cl in rows):
         res.convs.add('BASELINE_RANGE_FALLBACK')
     return res
 
@@ -338,8 +334,7 @@ def point_label(cl, c):
     n = float(cl.num)
     if cl.operand == 'VALUE': return f'{n:g} {cl.unit}'
     if cl.operand == 'PCHG': return 'baseline' if n == 0 else f'baseline {n:+g}%'
-    ref = 'baseline' if (cl.operand == 'EXCESS_BASE_OR_ULN' and c.base_high) else 'ULN'
-    return ref if n == 0 else f'{ref} + {n:g}'
+    return 'ULN' if n == 0 else f'ULN + {n:g}'
 
 def points(test, d, lo, hi, base, blo, bhi):
     """boundary values of a subject: every threshold of every applicable, coverable clause of both versions"""
@@ -357,12 +352,16 @@ def points(test, d, lo, hi, base, blo, bhi):
                 n = float(cl.num)
                 if cl.operand == 'VALUE': v = n
                 elif cl.operand == 'PCHG': v = base * (1 + n / 100)
-                elif cl.operand == 'EXCESS_ULN': v = None if hi is None else hi + n
-                else: v = None if (ref := (base if c.base_high else hi)) is None else ref + n
+                else: v = None if hi is None else hi + n
             else:
                 ref = {'ULN': hi, 'LLN': lo, 'BASE': base}[cl.ref]
                 v = None if ref is None else float(cl.mult) * ref
             if v is not None: out.append((point_label(cl, c), v))
+            # the bounds of a documented alternative reading stay boundary values, so a program following it is still exercised
+            if 'HGB_INCREASE_REF' in cl.conv and c.base_high:              # the same increase measured above the baseline
+                n = float(cl.num); out.append(('baseline' if n == 0 else f'baseline + {n:g}', base + n))
+            if 'SODIUM_V5_GAP' in cl.conv:                                  # literal upper bound of the integer range
+                n = float(cl.num) - 1; out.append((f'{n:g} {cl.unit}', n))
             if cl.cond == 'VALUE>BASE' and base is not None and hi is not None and base > hi:
                 out.append(('baseline', base))
     return out

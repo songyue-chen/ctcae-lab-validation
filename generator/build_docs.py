@@ -6,6 +6,8 @@ build_docs.py - regenerates the documentation that mirrors the published tables:
                             and the columns of the four reference tables
   docs/conventions.md       every reading convention (from data/conventions.csv) and the alternative profiles
   docs/coverage.md          record and rule coverage of the current records.csv
+  docs/review-guide.md      how reviewers check the expected grades against CTCAE, with the tests and record
+                            counts of each clinical review area (REVIEW_AREAS below)
 
 Usage:  python3 generator/build_docs.py [--data data] [--docs docs]      deterministic; CI checks the files are current
 """
@@ -167,7 +169,96 @@ def coverage():
         out.append(f'| {s} | {rs[0]["MODULE"]} | {rs[0]["LBTESTCD"]} | {len(rs)} | {md(kind)} |')
     write('coverage.md', '\n'.join(out))
 
+# ----------------------------------------------------------------------------- review guide
+# clinical areas a reviewer takes one at a time; every test of analytes.csv belongs to exactly one area
+REVIEW_AREAS = (('Liver', 'ALT AST ALP BILI GGT ALB'),
+                ('Kidney', 'CREAT CREATCLR GFR GFRBSCRT PROTEXR UREA'),
+                ('Hematology', 'HGB WBC NEUT LYM EOS PLAT CD4 HGBMHGB HAPTOG'),
+                ('Coagulation', 'APTT INR FIBRINO'),
+                ('Electrolytes and minerals', 'SODIUM K CACR CAION MG PHOS BICARB'),
+                ('Glucose and lipids', 'GLUC CHOL HDL LDL TRIG'),
+                ('Enzymes and other chemistry', 'AMYLASE LIPASET CK LDH TROPONI TROPONT URATE VTD2D3IT'))
+CLINICAL_MODULES = ('CORE', 'BASELINE')
+DESCRIPTION_EXAMPLES = ('exactly ULN (145)', '1 step below baseline (80)')
+
+def review_guide():
+    rec, an = read('records'), read('analytes')
+    A = {r['LBTESTCD']: r for r in an}
+    listed = [t for _, tests in REVIEW_AREAS for t in tests.split()]
+    if sorted(listed) != sorted(A): raise ValueError('REVIEW_AREAS must list every test of analytes.csv exactly once')
+    for d in DESCRIPTION_EXAMPLES:
+        if not any(r['DESCRIPTION'] == d for r in rec): raise ValueError(f'review guide example not in records.csv: {d}')
+    grades = [int(r[c]) for r in rec for c in r if c.startswith('EXP_GRADE_') and r[c] != '']
+    if max(grades) > 4: raise ValueError('review guide states that the expected grades run from 0 to 4')
+    na = A['SODIUM']
+    out = ['<!-- written by generator/build_docs.py: change the text and the review areas there, not in this file -->',
+           '# Review guide', '',
+           f'This dataset gives the CTCAE grade a correct program should assign to each of {len(rec):,} synthetic laboratory',
+           'results, under CTCAE v5.0 and v6.0. We ask reviewers to check those expected grades against the two CTCAE documents,',
+           'one clinical area at a time. You do not need to run any code or to have a GitHub account.', '',
+           '## For clinical reviewers', '',
+           'Oncologists, drug safety physicians and laboratory medicine specialists: pick one area, go through its records and',
+           'tell us where you would grade differently.', '',
+           '### 1. Pick an area', '',
+           f'| Area | Tests, with the LBTESTCD code to filter on | Records | Of which {" and ".join(CLINICAL_MODULES)} |', '|---|---|---|---|']
+    for area, tests in REVIEW_AREAS:
+        rs = [r for r in rec if r['LBTESTCD'] in tests.split()]
+        names = '; '.join(f'{md(A[t]["LBTEST"])} ({t})' for t in tests.split())
+        out.append(f'| {area} | {names} | {len(rs)} | {sum(r["MODULE"] in CLINICAL_MODULES for r in rs)} |')
+    out += ['',
+            'The records of the modules CORE and BASELINE carry the clinical content: every CTCAE threshold of both versions,',
+            'with a record exactly at the threshold, one reporting step above and one below, for a subject with a normal baseline',
+            '(CORE) and for subjects with an abnormal baseline or none (BASELINE). The other modules (MISSING, NOTDONE, UNITS,',
+            'CATEGORY) test how a program handles missing results, other units and other specimens. Review them if you wish.', '',
+            '### 2. Open the records', '',
+            'Download [data/records.csv](../data/records.csv) and open it in a spreadsheet program. Filter the column LBTESTCD',
+            'to the tests of your area and the column MODULE to CORE and BASELINE. One row is one laboratory result. The columns',
+            'to read:', '',
+            '| Column | What it holds |', '|---|---|',
+            '| LBTEST, LBSPEC | the test and the specimen |',
+            '| VAL, UNIT, LLN, ULN | the result, its unit and its normal range |',
+            '| BASE_VAL, BASE_LLN, BASE_ULN | the baseline result of the subject and its normal range; BASELINE_FLAG = Y marks the baseline record itself |',
+            f'| DESCRIPTION | where the value sits, for example "{DESCRIPTION_EXAMPLES[0]}" or "{DESCRIPTION_EXAMPLES[1]}" |',
+            f'| EXP_GRADE_LOW_V5, EXP_TERM_LOW_V5 | the expected CTCAE v5.0 grade and term for a low result (for sodium: {na["TERM_V5_LOW"]}) |',
+            f'| EXP_GRADE_HIGH_V5, EXP_TERM_HIGH_V5 | the same for a high result (for sodium: {na["TERM_V5_HIGH"]}) |',
+            '| EXP_GRADE_LOW_V6, EXP_TERM_LOW_V6, EXP_GRADE_HIGH_V6, EXP_TERM_HIGH_V6 | the same under CTCAE v6.0 |',
+            '| CONVENTIONS | the readings of the CTCAE wording that the expected grade relies on, if any (step 4) |', '',
+            '### 3. Check each record against CTCAE', '',
+            'Work out the grade of the result from CTCAE v5.0 (NCI, published 27-Nov-2017) and from CTCAE v6.0 (NCI, published',
+            '22-Jul-2025; PDF dated 20-Jan-2026), and compare it with the expected grade. The EXP_TERM columns give the CTCAE term',
+            'to look up. For the exact grade cells behind a record, take the codes in its RULE_IDS column to',
+            '[data/criteria.csv](../data/criteria.csv), which quotes each cell (WORDING) with the page of the CTCAE document',
+            '(SOURCE_PAGE).', '',
+            'How to read the expected grades:', '',
+            '- Grade 0 means the result meets no grade of that term.',
+            '- A blank grade next to a term means no grade can be given, for example because the normal range is missing.',
+            '- A blank grade with a blank term means CTCAE has no laboratory criterion for that test in that direction and',
+            '  version.',
+            '- The expected grades run from 0 to 4. Grade 5 (death) is never derived from a laboratory result.',
+            '- The normal ranges are example adult ranges from public sources, listed at the end of the README. You are checking',
+            '  the grade given the range.', '',
+            '### 4. Where the CTCAE wording leaves room', '',
+            'A laboratory result does not say whether the patient had symptoms, was treated or was fasting, and some CTCAE cells',
+            'can be read in more than one way. In those cases the dataset follows one reading. The record names it in the',
+            'CONVENTIONS column, and [conventions.md](conventions.md) gives the CTCAE wording, the reading the dataset follows and',
+            'the alternative under that name. If you disagree with a reading, tell us once and name the convention. There is no',
+            'need to list its records.', '',
+            '## For statistical programmers', '',
+            'Run your grading program against the dataset as the README describes, and tell us which records disagree with it',
+            'and why. A disagreement is either a bug in the program, a different reading of the wording (then it belongs to one',
+            'of the conventions in [conventions.md](conventions.md)), or an error in the dataset.', '',
+            '## How to respond', '',
+            'Tell us which area and which CTCAE version you checked, and for every record you would grade differently: its',
+            'RECORD_ID, the grade you expect and the CTCAE wording that decides it. If you checked an area and would change',
+            'nothing, tell us that too.', '',
+            'Open an issue on the repository, one per finding. To dispute a specific expected grade, use the "Dispute an',
+            'expectation" issue template, which asks for the record and the CTCAE wording. Replies by message to the person who',
+            'invited you are welcome too.', '',
+            'Reviewers who agree to be named are listed in the Acknowledgements of the README, with the area they reviewed.',
+            'Nobody is named without their consent.']
+    write('review-guide.md', '\n'.join(out))
+
 if __name__ == '__main__':
     os.makedirs(DOCS, exist_ok=True)
-    data_dictionary(); conventions(); coverage()
-    print('docs written: data_dictionary.md conventions.md coverage.md')
+    data_dictionary(); conventions(); coverage(); review_guide()
+    print('docs written: data_dictionary.md conventions.md coverage.md review-guide.md')

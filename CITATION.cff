@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below. Data and documentation are CC BY 4.0, code is MIT."
 title: "ctcae-lab-validation: validation dataset for CTCAE laboratory grading implementations"
 type: dataset
-version: 1.0.0
-date-released: 2026-10-15
+version: 1.1.0
+date-released: 2026-12-10
 license: CC-BY-4.0
 authors:
   - name: "ctcae-lab-validation contributors"
@@ -22,4 +22,4 @@ abstract: >-
   views, and reference comparators for SAS and R.
 # identifiers:
 #   - type: doi
-#     value: to be added when the Zenodo record of release 1.0.0 exists
+#     value: to be added when a Zenodo record of the release exists

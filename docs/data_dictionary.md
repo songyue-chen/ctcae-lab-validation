@@ -137,7 +137,7 @@ One row per CTCAE version x test x direction x baseline arm x grade x clause. Ev
 | WORDING | string | Verbatim text of the grade cell (whitespace normalised) |
 | CLAUSE | string | Verbatim fragment of WORDING that this row transcribes; several non-contiguous fragments are joined with '; ' |
 | COMPARATOR | string | Comparison of OPERAND against THRESHOLD (blank for LAB_DERIVABLE = N) |
-| OPERAND | string | VALUE = result in UNIT_SI; PCHG = (value - baseline) / baseline x 100; EXCESS_ULN = value - ULN; EXCESS_BASE_OR_ULN = value minus the baseline when the baseline is >ULN, otherwise value minus ULN |
+| OPERAND | string | VALUE = result in UNIT_SI; PCHG = (value - baseline) / baseline x 100; EXCESS_ULN = value - ULN |
 | THRESHOLD | string | Number in THRESHOLD_UNIT, or a multiple of ULN, LLN or BASE (e.g. 3*ULN, 1.5*BASE, 0.25*LLN) |
 | THRESHOLD_UNIT | string | Unit of a numeric THRESHOLD: the analyte UNIT_SI, or % for PCHG |
 | THRESHOLD_CONV | string | The same bound as CTCAE prints it in conventional units (number in THRESHOLD_CONV_UNIT, or ULN/LLN); blank when CTCAE gives no conventional figure |
