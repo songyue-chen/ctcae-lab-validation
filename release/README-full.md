@@ -206,4 +206,5 @@ Review of release 1.1.0 is open: see [docs/review-guide.md](docs/review-guide.md
 ## Licence and citation
 
 Data and documentation: CC BY 4.0 (`LICENSE`). Code: MIT (`LICENSE-CODE`). Cite as described in `CITATION.cff`.
-Disputes and corrections: open an issue with the "Dispute an expectation" template, quoting the CTCAE wording.
+Disputes and corrections: open an issue that names the record and quotes the CTCAE wording
+(`.github/ISSUE_TEMPLATE/dispute-expectation.md` lists what to include).

@@ -4,6 +4,12 @@ The dataset follows semantic versioning. A change of an expected value is a mino
 documented change of `data/criteria.csv` or `data/conventions.csv`, a major release when it changes the record keys
 or the column layout. Added records are a minor release.
 
+## Unreleased
+
+- Documentation: the review guide, CONTRIBUTING.md and the README no longer tell reviewers to pick the "Dispute an
+  expectation" issue template. GitHub offers templates only from the default branch, which holds the dataset
+  package; the documents now say what to put into the issue.
+
 ## 1.1.0 (2026-12-10)
 
 - Expected values: two default readings corrected, a minor release under the rule above. No record was added,

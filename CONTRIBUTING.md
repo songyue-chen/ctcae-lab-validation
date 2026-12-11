@@ -9,9 +9,10 @@ disagrees with. Report findings in issues, one per finding. The guide is generat
 
 ## Disputing an expected value
 
-Open an issue with the "Dispute an expectation" template. It asks for the `RECORD_ID` or `SCENARIO_ID`, the
-CTCAE version and profile, the grade or term you expect instead, the `RULE_ID` of the criteria row concerned and the
-CTCAE wording quoted verbatim with its page. An expectation never changes on the strength of another
+Open an issue with the headings of `.github/ISSUE_TEMPLATE/dispute-expectation.md`: the `RECORD_ID` or `SCENARIO_ID`,
+the CTCAE version and profile, the grade or term you expect instead, the `RULE_ID` of the criteria row concerned and
+the CTCAE wording quoted verbatim with its page. GitHub offers issue templates only from the default branch, which
+holds the dataset package, so the headings have to be copied into the issue. An expectation never changes on the strength of another
 implementation's output: the quoted wording decides, and where the wording leaves a choice the dispute becomes a
 convention (`data/conventions.csv`) with, when both readings are defensible, an alternative profile.
 
