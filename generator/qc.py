@@ -161,9 +161,9 @@ def resimulate(ver, test, d, g, base, CL):
             t = None if ref is None else tv[2] * ref
         if x is None or t is None: truth = None
         else: truth = {'>': x > t, '>=': x >= t, '<': x < t, '<=': x <= t}[r['COMPARATOR']]
-        if r['CONDITION'] == 'VALUE>BASE' and bval is not None:
-            cc = g['val'] > bval
-            truth = False if (truth is False or cc is False) else (None if truth is None else True)
+        if r['CONDITION'] == 'VALUE>BASE':
+            cc = None if bval is None else g['val'] > bval          # no baseline: the requirement cannot be evaluated
+            truth = False if (truth is False or cc is False) else (None if (truth is None or cc is None) else True)
         truths[int(r['GRADE'])].append(truth)
     indet = False
     for grade in sorted(truths, reverse=True):

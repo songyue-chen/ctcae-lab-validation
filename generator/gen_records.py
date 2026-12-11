@@ -12,22 +12,23 @@ Rule engine (conventions.csv names the readings; the profile column says which o
   * The clauses of a version x test x direction are filtered by baseline arm (NORMAL / ABNORMAL /
     BELOW_LLN after BASELINE_ABNORMAL_DEF and BASELINE_RANGE_FALLBACK), by qualifier (CLINICAL_QUALIFIERS,
     ENZYME_SYMPTOM_WORST) and by baseline availability (a clause compared with the baseline is not
-    applicable when the subject has no baseline; a ">baseline" condition is waived, ABOVE_BASELINE_WAIVED).
-  * Each applicable clause is True, False or unevaluable (a needed limit is missing). Grades are read from
+    applicable when the subject has no baseline; a ">baseline" condition is then unevaluable,
+    ABOVE_BASELINE_NO_BASELINE).
+  * Each applicable clause is True, False or unevaluable (a needed limit or the required baseline is missing). Grades are read from
     the top: the highest grade with a satisfied clause is the grade; if none is satisfied and a clause was
     unevaluable the grade is missing, otherwise 0 (MISSING_LIMIT).
   * Profiles: BESTCASE_ENZYMES flips ENZYME_SYMPTOM_WORST, HYPERGLY_NUMERIC_V5 flips HYPERGLY_V5_LABONLY
     (v6 glucose rows under v5), PRESENT_NOT_LAB flips PRESENT_AS_LIMIT (no grade, no term),
     UNGRADABLE_ZERO flips MISSING_LIMIT and UNIT_GUARD (0 instead of missing), BASELINE_STRICT flips
-    ABOVE_BASELINE_WAIVED. expectations.csv publishes an alternative profile only where it changes a record.
+    ABOVE_BASELINE_NO_BASELINE (the clause fails: 0). expectations.csv publishes an alternative profile only where it changes a record.
 
 records.csv tagging
   * RULE_IDS: the rules that gave the grade (grade >= 1), the lowest applicable rule whose bound the value
     did not cross (grade 0) or the rules that were unevaluable (grade missing), for both versions.
   * CONVENTIONS: the GRADING conventions of those clauses (INCLUSIVE_START and PROTEINURIA_24H only when the
     value sits exactly on the inclusive bound, INTEGER_RANGE only for a non-integer value, SODIUM_V5_GAP only
-    inside the gap, CRCL_V6_BELOW_RANGE only below the printed range, ABOVE_BASELINE_WAIVED only when
-    waived, HGB_INCREASE_REF only when the baseline is above ULN, FIBRINOGEN_ARMS only in the
+    inside the gap, CRCL_V6_BELOW_RANGE only below the printed range, ABOVE_BASELINE_NO_BASELINE only without
+    a baseline, HGB_INCREASE_REF only when the baseline is above ULN, FIBRINOGEN_ARMS only in the
     abnormal-baseline arm, BASELINE_ABNORMAL_DEF only when the baseline is outside the range in the opposite
     direction), the qualified clauses of a higher grade the value would satisfy, and the DATA conventions
     the record state relies on. CONVENTION_DEP = Y when any of them has CONVENTION_DEP = Y in conventions.csv.
@@ -174,7 +175,7 @@ def evaluate(cl, c, flipped):
         t = None if ref is None else N(cl.mult) * ref
     r = cmpf(cl.cmp, x, t)
     if cl.cond == 'VALUE>BASE':
-        if c.base is None: cc = 'ABOVE_BASELINE_WAIVED' not in flipped                 # waived unless BASELINE_STRICT
+        if c.base is None: cc = False if 'ABOVE_BASELINE_NO_BASELINE' in flipped else None    # unevaluable; BASELINE_STRICT: the clause fails
         else: cc = None if c.val is None else c.val > c.base
         r = AND(r, cc)
     return r, x, t
@@ -209,7 +210,7 @@ def tag_codes(cl, c, x, t, fired, direction):
         elif code == 'CRCL_V6_BELOW_RANGE':
             low = re.match(r'\s*(\d+(?:\.\d+)?)', cl.clause)
             if low and c.val is not None and c.val < c.N(low.group(1)): out.add(code)
-        elif code == 'ABOVE_BASELINE_WAIVED':
+        elif code == 'ABOVE_BASELINE_NO_BASELINE':
             if cl.cond and c.base is None: out.add(code)
         elif code == 'HGB_INCREASE_REF':               # the alternative reference (a baseline above ULN) would change the excess
             if c.base_high: out.add(code)

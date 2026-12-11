@@ -73,7 +73,7 @@ for t, term in (('ALP', 'Alkaline phosphatase increased'), ('GGT', 'GGT increase
           [(1, '2.0 - 2.5 x baseline' + V5A, 2), (2, '>2.5 - 5.0 x baseline' + V5A, 2.5), (3, '>5.0 - 20.0 x baseline' + V5A, 5), (4, '>20.0 x baseline' + V5A, 20)], '>=', 2)
 liver(6, 'GGT', 'GGT increased', [(1, '>ULN - 2.5 x ULN' + V6N, 1), (2, '>2.5 - 5.0 x ULN' + V6N, 2.5), (3, '>5.0 - 20.0 x ULN' + V6N, 5), (4, '>20.0 x ULN' + V6N, 20)],
       [(1, '1.0 - 1.5 x baseline' + V6A, 1), (2, '>1.5 - 3.0 x baseline' + V6A, 1.5), (3, '>3.0 - 10.0 x baseline' + V6A, 3), (4, '>10.0 x baseline' + V6A, 10)], '>=', 1)
-R(6, 'ALP', 'HIGH', 1, 'Alkaline phosphatase increased', '>Baseline and ULN', '>', 'ULN', cond='VALUE>BASE', conv='ABOVE_BASELINE_WAIVED',
+R(6, 'ALP', 'HIGH', 1, 'Alkaline phosphatase increased', '>Baseline and ULN', '>', 'ULN', cond='VALUE>BASE', conv='ABOVE_BASELINE_NO_BASELINE',
   note='Grade 1 only; the record must exceed both the ULN and the baseline')
 liver(5, 'BILI', 'Blood bilirubin increased', [(1, '>ULN - 1.5 x ULN' + V5N, 1), (2, '>1.5 - 3.0 x ULN' + V5N, 1.5), (3, '>3.0 - 10.0 x ULN' + V5N, 3), (4, '>10.0 x ULN' + V5N, 10)],
       [(1, '> 1.0 - 1.5 x baseline' + V5A, 1), (2, '>1.5 - 3.0 x baseline' + V5A, 1.5), (3, '>3.0 - 10.0 x baseline' + V5A, 3), (4, '>10.0 x baseline' + V5A, 10)], '>', 1)
@@ -106,7 +106,7 @@ for v in B:
     R(v, 'PHOS', 'LOW', 1, 'Hypophosphatemia', 'Laboratory finding only and intervention not indicated', '<', 'LLN', qual='NO_INTERVENTION', conv='PHOS_LABONLY CLINICAL_QUALIFIERS',
       note='No numeric threshold: "laboratory finding" read as value <LLN')
     for g in (2, 3, 4, 5): N(v, 'PHOS', 'LOW', g, 'Hypophosphatemia', conv='PHOS_LABONLY')
-    R(v, 'EOS', 'HIGH', 1, 'Eosinophilia', '>ULN and >Baseline', '>', 'ULN', cond='VALUE>BASE', conv='ABOVE_BASELINE_WAIVED')
+    R(v, 'EOS', 'HIGH', 1, 'Eosinophilia', '>ULN and >Baseline', '>', 'ULN', cond='VALUE>BASE', conv='ABOVE_BASELINE_NO_BASELINE')
     N(v, 'EOS', 'HIGH', 3, 'Eosinophilia', conv='CLINICAL_QUALIFIERS')
     R(v, 'HGBMHGB', 'HIGH', 2, 'Methemoglobinemia', '>ULN', '>', 'ULN', note='No grade 1: the first laboratory grade is 2')
     for g in (3, 4, 5): N(v, 'HGBMHGB', 'HIGH', g, 'Methemoglobinemia', conv='CLINICAL_QUALIFIERS')
@@ -231,7 +231,7 @@ for v in B:
         N(6, 'SODIUM', 'LOW', 5, 'Hyponatremia')
 # ============================================================================ glucose HIGH
 R(5, 'GLUC', 'HIGH', 1, 'Hyperglycemia', 'Abnormal glucose above baseline with no medical intervention', '>', 'ULN', cond='VALUE>BASE', qual='NO_INTERVENTION',
-  conv='HYPERGLY_V5_LABONLY ABOVE_BASELINE_WAIVED CLINICAL_QUALIFIERS', note='v5 removed the numeric thresholds: "abnormal" read as >ULN, "above baseline" as >baseline')
+  conv='HYPERGLY_V5_LABONLY ABOVE_BASELINE_NO_BASELINE CLINICAL_QUALIFIERS', note='v5 removed the numeric thresholds: "abnormal" read as >ULN, "above baseline" as >baseline')
 for g in (2, 3, 4, 5): N(5, 'GLUC', 'HIGH', g, 'Hyperglycemia', conv='HYPERGLY_V5_LABONLY')
 R(6, 'GLUC', 'HIGH', 1, 'Hyperglycemia', 'Fasting glucose value >ULN - 8.9 mmol/L', '>', 'ULN', 'ULN', conv='FASTING_NOT_EVALUATED')
 R(6, 'GLUC', 'HIGH', 2, 'Hyperglycemia', 'Fasting glucose value >8.9 - 13.9 mmol/L', '>', '8.9', '160', conv='FASTING_NOT_EVALUATED')

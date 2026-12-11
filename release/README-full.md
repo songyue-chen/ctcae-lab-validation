@@ -182,7 +182,7 @@ Test Reference Ranges (American Board of Internal Medicine, January 2026), conve
 `units.csv` and rounded to the reporting precision; the female range where ABIM gives two, 0 as LLN where ABIM gives
 an upper limit only. INR 0.8 - 1.1 and the 24-hour urine creatinine and potassium ranges are from the MedlinePlus
 Medical Encyclopedia (US National Library of Medicine); GFR and eGFR >= 90 mL/min/1.73 m2 is the KDIGO normal
-category G1. Every record carries its own range, so an adopter's ranges can replace them. Dataset release 1.1.0.
+category G1. Every record carries its own range, so an adopter's ranges can replace them. Dataset release 1.2.0.
 Licence CC BY 4.0 (`LICENSE`).
 
 ## Regenerating the data
@@ -201,7 +201,7 @@ committed files equal the regenerated ones and that the committed tree equals `g
 ## Acknowledgements
 
 Reviewers who agree to be named are listed here with the area they reviewed. Nobody is named without consent.
-Review of release 1.1.0 is open: see [docs/review-guide.md](docs/review-guide.md).
+Review of release 1.2.0 is open: see [docs/review-guide.md](docs/review-guide.md).
 
 ## Licence and citation
 

@@ -166,10 +166,10 @@ c('FASTING_NOT_EVALUATED','GRADING','v6 hyperglycemia fasting qualifier',
   '"Fasting glucose value >ULN - 8.9 mmol/L" (grade 1), "Fasting glucose value >8.9 - 13.9 mmol/L" (grade 2)',
   'Every glucose result is graded as if fasting; the dataset carries no fasting flag.',
   'Grades 1-2 only for results flagged fasting', '', '6', 'GLUC', 'N', '')
-c('ABOVE_BASELINE_WAIVED','GRADING','">baseline" clause when the subject has no baseline',
+c('ABOVE_BASELINE_NO_BASELINE','GRADING','">baseline" clause when the subject has no baseline',
   '">ULN and >Baseline" (eosinophilia), ">Baseline and ULN" (v6 alkaline phosphatase), "Abnormal glucose above baseline" (v5 hyperglycemia)',
-  'Without a baseline the ">baseline" requirement is waived and the >ULN clause alone grades.',
-  'The clause fails without a baseline: grade 0', 'BASELINE_STRICT', '5 6', 'EOS ALP GLUC', 'Y', '')
+  'Without a baseline the ">baseline" requirement cannot be evaluated: a result above ULN has no grade (missing, not gradable), and a result at or below ULN is grade 0 because the >ULN half of the clause already fails.',
+  'The clause fails without a baseline: grade 0 (profile BASELINE_STRICT). Another reading, the default until release 1.1.0, waives the ">baseline" requirement and grades on ULN alone; it has no profile.', 'BASELINE_STRICT', '5 6', 'EOS ALP GLUC', 'Y', 'The code was ABOVE_BASELINE_WAIVED until release 1.1.0.')
 c('PRESENT_AS_LIMIT','GRADING','"Present" read as outside the normal range',
   '"Present" (v6 lymphopenia grade 1; v6 neutrophil count increased grade 1)',
   'Lymphopenia is present when the lymphocyte count is <LLN; neutrophil count increased when the neutrophil count is >ULN.',
@@ -194,8 +194,8 @@ c('HGB_INCREASE_REF','GRADING','Reference for "Increase in >x g/dL"',
   'v5: "Increase in >0 - 2 g/dL", "Increase in >2 - 4 g/dL", "Increase in >4 g/dL", with the definition "increased levels of hemoglobin above normal"; v6: the same grades followed by "above ULN"',
   'The increase is measured above ULN in both versions. The v5 grade cells do not name the reference; the v5 definition says "above normal" and v6 writes "above ULN".',
   'v5: the increase is measured above the baseline when the baseline is >ULN and above ULN otherwise', '', '5 6', 'HGB', 'Y', '')
-c('MISSING_LIMIT','DATA','Normal-range limit missing','',
-  'Clauses are evaluated from grade 4 downwards and the highest satisfied clause gives the grade. A clause that needs a missing limit or a missing baseline is unevaluable. If no clause is satisfied and at least one clause was unevaluable, the grade is missing (not gradable); absolute thresholds still grade when they are satisfied. The expected term is populated.',
+c('MISSING_LIMIT','DATA','Normal-range limit or required baseline missing','',
+  'Clauses are evaluated from grade 4 downwards and the highest satisfied clause gives the grade. A clause that needs a missing limit is unevaluable, and so is a clause that requires a result above a baseline the subject does not have (ABOVE_BASELINE_NO_BASELINE). A clause whose threshold is a multiple of the baseline or a percent change from it is not applied without a baseline (CREAT_BASELINE_ARM). If no clause is satisfied and at least one clause was unevaluable, the grade is missing (not gradable); absolute thresholds still grade when they are satisfied. The expected term is populated.',
   'Grade 0 instead of missing', 'UNGRADABLE_ZERO', '5 6', 'ALL', 'Y', '')
 c('MISSING_RESULT','DATA','Result missing','',
   'Grades are missing; the expected term is still populated because the scale applies to the test.',

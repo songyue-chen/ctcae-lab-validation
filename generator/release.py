@@ -19,7 +19,7 @@ from xpt import write_xpt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(os.path.dirname(ROOT), 'ctcae-lab-validation')
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 FULL = '--full' in sys.argv
 FULL_DIRS = ('reference', 'generator', 'release', '.github')
 FULL_FILES = ('CONTRIBUTING.md', 'CHANGELOG.md', 'CITATION.cff', 'LICENSE-CODE')
@@ -34,7 +34,7 @@ AGENTS.md
 .Rhistory
 .RData
 '''
-RELEASE_DATE = dt.datetime(2026, 12, 10, 12, 0, 0)        # written into the transport file header; keeps the file byte-identical
+RELEASE_DATE = dt.datetime(2026, 12, 11, 12, 0, 0)        # written into the transport file header; keeps the file byte-identical
 
 # records.csv column -> transport variable (8 characters); the csv name is the variable label
 XPT_NAMES = {

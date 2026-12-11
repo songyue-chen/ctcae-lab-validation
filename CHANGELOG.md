@@ -4,8 +4,23 @@ The dataset follows semantic versioning. A change of an expected value is a mino
 documented change of `data/criteria.csv` or `data/conventions.csv`, a major release when it changes the record keys
 or the column layout. Added records are a minor release.
 
-## Unreleased
+## 1.2.0 (2026-12-11)
 
+- Expected values: a clause that requires a result above the baseline cannot be evaluated for a subject without a
+  baseline (">ULN and >Baseline" for eosinophilia, ">Baseline and ULN" for v6 alkaline phosphatase, "Abnormal glucose
+  above baseline" for v5 hyperglycemia). A result above ULN now has no grade (blank, not gradable); formerly the
+  requirement was waived and the result was grade 1. A result at or below ULN stays grade 0. A minor release under
+  the rule above; no record was added, removed or renumbered.
+  - 21 records change: ALP-H-M 49 to 58 under v6, EOS-H-M 775 under both versions, GLUC-H-M 482 to 491 under v5.
+    Record 775 is no longer gradable (GRADABLE = N). On the glucose records the single worst v5 grade is 0, the
+    hypoglycemia grade, because the hyperglycemia grade is blank.
+  - The former reading is documented as an alternative of the convention, without a profile. BASELINE_STRICT
+    (grade 0) is unchanged. UNGRADABLE_ZERO gives grade 0 on the 21 records, and HYPERGLY_NUMERIC_V5 now differs from
+    DEFAULT on records 482 to 484, so `data/expectations.csv` gains rows for both.
+  - The convention code ABOVE_BASELINE_WAIVED is renamed ABOVE_BASELINE_NO_BASELINE in `data/conventions.csv`,
+    `data/criteria.csv` (4 rows) and the CONVENTIONS column of 30 records; the 21 records also carry MISSING_LIMIT,
+    whose title and text now cover a missing required baseline.
+  - Reference code: the SAS loader reads convention codes up to 32 characters (the new code has 26).
 - Documentation: the review guide, CONTRIBUTING.md and the README no longer tell reviewers to pick the "Dispute an
   expectation" issue template. GitHub offers templates only from the default branch, which holds the dataset
   package; the documents now say what to put into the issue.
